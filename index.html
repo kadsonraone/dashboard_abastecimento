@@ -171,7 +171,7 @@
 
   <input type="file" id="fileUploadInput" accept=".xlsx, .xls" style="display: none;" onchange="handleFileUpload(event)">
 
-  <div class="modal-overlay" id="modalMedicao">
+  <div class="modal-overlay" id="modalMedicao" style="display: none;">
     <div class="modal-box">
       <div class="modal-title">Exportar Planilha de Medição Mensal</div>
       <div class="modal-desc">
@@ -2154,22 +2154,13 @@
       applyFilters();
     }
 
-    function getDateBounds(data) {
-      const dates = (data || RAW_DATA).map(d => d.data_baixa).filter(Boolean).sort();
-      return {
-        min: dates.length > 0 ? dates[0] : '2025-09-01',
-        max: dates.length > 0 ? dates[dates.length - 1] : new Date().toISOString().substring(0, 10)
-      };
-    }
-
     function resetAllFilters() {
       selectedBases = [];
       document.getElementById('btn-toggle-all').classList.add('active');
       document.querySelectorAll('#base-pills-container .pill-btn:not(.pill-toggle-all)').forEach(b => b.classList.remove('active'));
 
-      const bounds = getDateBounds(RAW_DATA);
-      document.getElementById('dateStart').value = bounds.min;
-      document.getElementById('dateEnd').value = bounds.max;
+      document.getElementById('dateStart').value = '2025-09-01';
+      document.getElementById('dateEnd').value = '2026-11-30';
       document.getElementById('filterTipo').value = 'ALL';
       document.getElementById('filterStatus').value = 'ALL';
       document.getElementById('filterLocadora').value = 'ALL';
@@ -3270,11 +3261,8 @@
           if (newRecords.length > 0) {
             RAW_DATA = newRecords;
             initFilters();
-            const bounds = getDateBounds(RAW_DATA);
-            document.getElementById('dateStart').value = bounds.min;
-            document.getElementById('dateEnd').value = bounds.max;
             resetAllFilters();
-            alert(`Planilha carregada com sucesso! ${newRecords.length} ocorrências sincronizadas até ${bounds.max.split('-').reverse().join('/')}.`);
+            alert(`Planilha carregada com sucesso! ${newRecords.length} ocorrências sincronizadas.`);
           } else {
             alert('Não foram encontrados registros válidos na aba HISTORICO da planilha enviada.');
           }
@@ -3330,11 +3318,9 @@
     }
 
     initFilters();
-    const initialBounds = getDateBounds(RAW_DATA);
-    document.getElementById('dateStart').value = initialBounds.min;
-    document.getElementById('dateEnd').value = initialBounds.max;
     clearBasesSelection();
   </script>
+
 
 
 </body></html>
